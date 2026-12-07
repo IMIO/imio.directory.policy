@@ -2,6 +2,7 @@
     xmlns="http://namespaces.zope.org/zope"
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
     xmlns:i18n="http://namespaces.zope.org/i18n"
+    xmlns:monkey="http://namespaces.plone.org/monkey"
     xmlns:plone="http://namespaces.plone.org/plone"
     xmlns:zcml="http://namespaces.zope.org/zcml"
     i18n_domain="imio.smartweb"
@@ -18,10 +19,6 @@
   <include package="collective.js.jqueryui" />
   <include package="collective.messagesviewlet" />
   <include package="collective.solr" />
-  <include
-      package="collective.z3cform.select2.widget"
-      file="adapters.zcml"
-      />
   <include package="eea.facetednavigation" />
   <include package="pas.plugins.kimug" />
   <include package="imio.gdpr" />
@@ -30,6 +27,16 @@
   <include file="subscribers.zcml" />
   <include package=".browser" />
   <include package=".upgrades" />
+
+  <!-- Taxonomy fields (contact categories) are edited in the Plone select2 widget,
+       with several values. collective.taxonomy itself gives an ordered select. -->
+  <include package="collective.monkeypatcher" />
+  <monkey:patch
+      original="TaxonomySelectFieldWidget"
+      replacement="plone.app.z3cform.widgets.select.Select2FieldWidget"
+      module="collective.taxonomy.widget"
+      description="Edit taxonomy fields in the Plone select2 widget"
+      />
 
   <genericsetup:registerProfile
       name="default"

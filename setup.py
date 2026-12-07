@@ -56,8 +56,8 @@ setup(
         "collective.big.bang",
         "collective.js.jqueryui",  # TODO : plone6 : remove
         "collective.messagesviewlet",
+        "collective.monkeypatcher",
         "collective.solr",
-        "collective.z3cform.select2",
         "eea.facetednavigation",
         "pas.plugins.kimug",
         "imio.gdpr",

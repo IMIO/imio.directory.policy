@@ -5,7 +5,11 @@ Changelog
 2.0.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- SUP-58263 : Fix the contact categories field: it gave a plain select with a single value since
+  ``collective.z3cform.select2`` 4.0.0, so saving a contact kept only one of its categories.
+  Taxonomy fields are edited again in the Plone select2 widget, with several values:
+  a ``collective.monkeypatcher`` patch replaces ``collective.z3cform.select2``.
+  [boulch]
 
 
 2.0.0 (2026-11-20)
