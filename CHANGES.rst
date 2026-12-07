@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-2.0.1 (unreleased)
+2.0.1 (2026-12-07)
 ------------------
 
 - SUP-58263 : Fix the contact categories field: it gave a plain select with a single value since
